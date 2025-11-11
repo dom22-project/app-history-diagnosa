@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Riwayat Pemeriksaan Medis</title>
+    <!-- <link rel="stylesheet" href="./style.css">
+    <script src="./scripts.js" defer></script> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Sistem Riwayat Pemeriksaan Medis</h1>
+            <p>Backend Python + Frontend JavaScript - Connected to API</p>
+            <div class="api-status" id="apiStatus">
+                🔄 Checking API connection...
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" 
+                       placeholder="Cari kode diagnosa (contoh: J00, E78.5) atau nama diagnosa...">
+                <button id="searchButton">🔍 Cari</button>
+            </div>
+            
+            <div class="filter-section">
+                <select id="payerFilter">
+                    <option value="">Semua Payer</option>
+                    <option value="INHEALTH (GOLD)">INHEALTH (GOLD)</option>
+                    <option value="UNILEVER INDONESIA TBK, PT">UNILEVER INDONESIA TBK, PT</option>
+                    <option value="A.J INHEALTH INDONESIA, PT (MANAGED CARE)">A.J INHEALTH INDONESIA, PT</option>
+                </select>
+                
+                <select id="itemTypeFilter">
+                    <option value="">Semua Tipe Item</option>
+                    <option value="Obat">Obat</option>
+                    <option value="Alkes">Alkes</option>
+                    <option value="Pemeriksaan">Pemeriksaan</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats" id="statsSection">
+            <div class="stat-card">
+                <h3>Total Pemeriksaan</h3>
+                <span id="totalRecords">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Total Pasien</h3>
+                <span id="totalPatients">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Total Diagnosa</h3>
+                <span id="totalDiagnosis">0</span>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2>Hasil Pencarian</h2>
+            <div id="results" class="results-container">
+                <div class="welcome-message">
+                    <h3>👋 Selamat Datang di Sistem Riwayat Medis</h3>
+                    <p>Gunakan form pencarian di atas untuk mencari data pemeriksaan berdasarkan diagnosa.</p>
+                    <p><strong>Contoh pencarian:</strong> J00, E78.5, Hypertension, Common Cold</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="common-diagnosis">
+            <h3>🔍 Diagnosa Umum</h3>
+            <div id="commonDiagnosisList" class="diagnosis-list">
+                <div class="loading">Memuat diagnosa umum...</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
