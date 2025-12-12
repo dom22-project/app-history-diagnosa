@@ -16,6 +16,16 @@ CORS(app)
 def home():
     return render_template('./index.html')
 
+@app.route('/api/health', methods=['GET'])
+def health_check():
+    """Health check endpoint for API connectivity"""
+    return jsonify({
+        "success": True,
+        "message": "Backend API is running",
+        "status": "healthy",
+        "version": "1.0.0"
+    })
+
 @app.route('/api/diagnosis', methods=['GET'])
 def get_all_diagnosis():
     """Get all diagnosis data with optional filtering"""
@@ -43,18 +53,31 @@ def get_all_diagnosis():
 
 @app.route('/api/diagnosis/search', methods=['GET'])
 def search_diagnosis_route():
-    """Search diagnosis by text"""
+    """Search diagnosis by text with optional payer and item type filters"""
     try:
         query = request.args.get('q', '')
         if not query:
             return jsonify({"success": False, "error": "Query parameter 'q' is required"}), 400
 
+        payer_filter = request.args.get('payer', '')
+        itemtype_filter = request.args.get('itemtype', '')
+
         data = get_medical_data()
         results = search_diagnosis(data, query)
+
+        # Apply payer filter if provided
+        if payer_filter:
+            results = [item for item in results if payer_filter.lower() in item.get('payer', '').lower()]
+
+        # Apply item type filter if provided (exact match, case-insensitive)
+        if itemtype_filter:
+            results = [item for item in results if item.get('sales_itemtype', '').lower() == itemtype_filter.lower()]
 
         return jsonify({
             "success": True,
             "query": query,
+            "payer_filter": payer_filter if payer_filter else None,
+            "itemtype_filter": itemtype_filter if itemtype_filter else None,
             "count": len(results),
             "data": results
         })

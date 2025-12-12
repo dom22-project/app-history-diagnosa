@@ -36,9 +36,19 @@
                 
                 <select id="itemTypeFilter">
                     <option value="">Semua Tipe Item</option>
-                    <option value="Obat">Obat</option>
-                    <option value="Alkes">Alkes</option>
-                    <option value="Pemeriksaan">Pemeriksaan</option>
+                    <option value="Administrative Charge">Administrative Charge</option>
+                    <option value="Care Package">Care Package</option>
+                    <option value="Consultation and Visit">Consultation and Visit</option>
+                    <option value="Consumables and Medical Supplies">Consumables and Medical Supplies</option>
+                    <option value="Diagnostic">Diagnostic</option>
+                    <option value="Drugs">Drugs</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Medical Equipment Rental">Medical Equipment Rental</option>
+                    <option value="Other Service and Charge">Other Service and Charge</option>
+                    <option value="Procedure Room Rental">Procedure Room Rental</option>
+                    <option value="Procedure and Therapy">Procedure and Therapy</option>
+                    <option value="Radiology">Radiology</option>
+                    <option value="Surgeon">Surgeon</option>
                 </select>
             </div>
         </div>
@@ -73,6 +83,137 @@
             <h3>🔍 Diagnosa Umum</h3>
             <div id="commonDiagnosisList" class="diagnosis-list">
                 <div class="loading">Memuat diagnosa umum...</div>
+            </div>
+        </div>
+
+        <!-- Informasi INHEALTH Section -->
+        <div class="inhealth-info-section">
+            <h2>📋 Informasi Tambahan PAYER INHEALTH</h2>
+            <p class="section-subtitle">Panduan dan aturan penting untuk klaim INHEALTH (Managed Care)</p>
+            
+            <div class="info-grid">
+                <!-- Vaksin Dasar -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">💉</span>
+                        <h3>Vaksin Dasar</h3>
+                    </div>
+                    <div class="info-content">
+                        <p><strong>INHEALTH (managed care)</strong> untuk vaksin dasar <span class="highlight-success">TIDAK ADA BATAS MAKSIMAL PEMBERIAN</span>, yang penting usia dibawah 2 tahun atau maksimal 2 tahun.</p>
+                    </div>
+                </div>
+
+                <!-- Diagnosa Tumbuh Kembang -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">👶</span>
+                        <h3>Diagnosa Tumbuh Kembang</h3>
+                    </div>
+                    <div class="info-content">
+                        <p>Diagnosa dengan tumbuh kembang saat ini <span class="highlight-warning">hanya INHEALTH dengan (BU) badan usaha BSI</span></p>
+                    </div>
+                </div>
+
+                <!-- Pemeriksaan Penunjang -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">🔬</span>
+                        <h3>Pemeriksaan Penunjang</h3>
+                    </div>
+                    <div class="info-content">
+                        <ul class="info-list">
+                            <li><strong>ECHO:</strong> Disarankan untuk cek ECG dulu, ada hasil baru menentukan bisa atau tidak ke lanjut ECHO</li>
+                            <li><strong>Panel Allergy:</strong> Disarankan untuk cek IGE total dulu, ada hasilnya akan menentukan cek lanjut ke panel allergy</li>
+                            <li><strong>CT Scan:</strong> Disarankan untuk cek USG dulu, jika ada hasilnya yang akan menentukan cek lanjut ke CT SCAN</li>
+                            <li><strong>MRI:</strong> Disarankan untuk xray atau usg dulu, jika ada hasilnya yang akan menentukan cek lanjut ke MRI</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Diagnosa Tidak Dijamin -->
+                <div class="info-card warning-card">
+                    <div class="info-header">
+                        <span class="info-icon">⚠️</span>
+                        <h3>Diagnosa Tidak Dijamin</h3>
+                    </div>
+                    <div class="info-content">
+                        <p><span class="highlight-danger">Diagnosa dengan fitiligo TIDAK dijamin oleh INHEALTH</span>, sebaiknya lapor dulu agar lebih FIX.</p>
+                    </div>
+                </div>
+
+                <!-- Managed Care Rules -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">🏥</span>
+                        <h3>Aturan Managed Care</h3>
+                    </div>
+                    <div class="info-content">
+                        <p>Pasien INHEALTH managed care ingin ke dr.gizi secara umum <span class="highlight-warning">tidak bisa dijamin</span>, hanya bisa <strong>JIKA</strong> dengan diagnosa DM yang bertahun-tahun dan bukan untuk penurunan berat badan.</p>
+                    </div>
+                </div>
+
+                <!-- Prosedur Khusus -->
+                <div class="info-card important-card">
+                    <div class="info-header">
+                        <span class="info-icon">📢</span>
+                        <h3>Prosedur Khusus - WAJIB LAPOR</h3>
+                    </div>
+                    <div class="info-content">
+                        <ul class="info-list">
+                            <li><strong>Hemoroid:</strong> Masih bisa dengan indikasi medis yang bukan PHS <span class="highlight-danger">(SEBAIKNYA WAJIB LAPOR DULU)</span></li>
+                            <li><strong>Phymosis:</strong> Harus sesuai indikasi medis dan hasil penunjang <span class="highlight-danger">(SEBAIKNYA LAPOR DULU)</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Inhealth I-Pro -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">🏨</span>
+                        <h3>Inhealth I-Pro</h3>
+                    </div>
+                    <div class="info-content">
+                        <p>Inhealth I-Pro menggunakan skema <strong>managed care</strong> untuk rawat inap</p>
+                    </div>
+                </div>
+
+                <!-- Emergency Rules -->
+                <div class="info-card highlight-card">
+                    <div class="info-header">
+                        <span class="info-icon">🚨</span>
+                        <h3>Kategori Emergency</h3>
+                    </div>
+                    <div class="info-content">
+                        <p>Kategori yang bisa ke emergency untuk <strong>INHEALTH GOLD Managed Care</strong> adalah: <span class="highlight-info">emergency waktu mulai jam 9 malam s/d jam 7 pagi</span></p>
+                        <hr style="margin: 15px 0; border: none; border-top: 2px solid rgba(255,255,255,0.3);">
+                        <p class="highlight-important"><strong>NAMUN TETAP</strong> disesuaikan dengan indikasi medis dari dokter & hari minggu atau hari libur akan di info di grup inhealth</p>
+                    </div>
+                </div>
+
+                <!-- IUD & Benefit -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">💳</span>
+                        <h3>IUD & Kartu Benefit</h3>
+                    </div>
+                    <div class="info-content">
+                        <p><strong>IUD</strong> semua jenis kartu bisa dijaminkan tanpa konfirmasi (managed care masukan ke benefit IUD / KB), yang penting sudah menikah tindakan jantung dengan life saving konfirmasi dulu, tapi klo terencana sementara hold dulu</p>
+                    </div>
+                </div>
+
+                <!-- Simulasi & Live Chat -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <span class="info-icon">💬</span>
+                        <h3>Simulasi & Live Chat</h3>
+                    </div>
+                    <div class="info-content">
+                        <ul class="info-list">
+                            <li>Gunakan simulasi PRIVA dahulu baru ke live chat <strong>JIKA</strong> mau tau obat, diagnosa dan penunjang dijamin atau tidak</li>
+                            <li>Jika ada live chat ga dijamin, silahkan info ke grup inhealth (bu ella)</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
